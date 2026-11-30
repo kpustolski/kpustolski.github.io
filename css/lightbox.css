@@ -1,0 +1,252 @@
+/* The following code was written by Claude Chat. */
+
+/* ==========================================================================
+   Lightbox overlay styles (pairs with lightbox.js)
+   ========================================================================== */
+
+.lightbox {
+  /* Space kept free around the image. Larger on desktop (see media query). */
+  --lb-pad-x: 16px;
+  --lb-pad-y: 110px;
+
+  /* The <dialog> fills the whole viewport so clicks anywhere outside the
+     image land on it, which is how "click outside to close" works. */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  touch-action: pinch-zoom; /* block page panning, still allow pinch-zoom */
+}
+
+/* Only set display when open, otherwise it would override the closed state. */
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lb-fade 0.18s ease-out;
+}
+
+.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+}
+
+@media (min-width: 768px) {
+  .lightbox {
+    --lb-pad-x: 48px;
+    --lb-pad-y: 110px;
+  }
+}
+
+/* --- Image ---------------------------------------------------------------
+   The image is never stretched: it keeps its natural aspect ratio and is
+   capped to the viewport minus padding, so portrait, landscape, panoramic
+   and square images all fit on any screen shape or after rotation. */
+.lightbox__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(
+    100vw - 2 * var(--lb-pad-x) - env(safe-area-inset-left, 0px) -
+      env(safe-area-inset-right, 0px)
+  );
+  max-height: calc(
+    100vh - 2 * var(--lb-pad-y) - env(safe-area-inset-top, 0px) -
+      env(safe-area-inset-bottom, 0px)
+  );
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  transition: opacity 0.15s ease-in-out; /* keep in sync with FADE_MS in lightbox.js */
+}
+
+/* Mobile browsers: 100vh ignores the collapsing address bar, dvh does not. */
+@supports (height: 100dvh) {
+  .lightbox__image {
+    max-width: calc(
+      100dvw - 2 * var(--lb-pad-x) - env(safe-area-inset-left, 0px) -
+        env(safe-area-inset-right, 0px)
+    );
+    max-height: calc(
+      100dvh - 2 * var(--lb-pad-y) - env(safe-area-inset-top, 0px) -
+        env(safe-area-inset-bottom, 0px)
+    );
+  }
+}
+
+.lightbox[data-state="ready"] .lightbox__image {
+  opacity: 1;
+}
+
+.lightbox[data-state="error"] .lightbox__image {
+  display: none;
+}
+
+/* --- Loading spinner and error message ---------------------------------- */
+.lightbox[data-state="loading"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  /* The fade-in is delayed so the spinner only appears if an image is slow to load. */
+  animation: lb-spin 0.8s linear infinite, lb-fade 0.2s ease 0.3s backwards;
+}
+
+.lightbox__status {
+  margin: 0;
+  padding: 0 24px;
+  text-align: center;
+  font: 16px/1.4 system-ui, sans-serif;
+}
+
+.lightbox:not([data-state="error"]) .lightbox__status {
+  display: none;
+}
+
+/* --- Close button -------------------------------------------------------- */
+.lightbox__close {
+  position: fixed;
+  /* Centered at the bottom, above the "x / x" counter (which occupies ~36px). */
+  bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px; /* comfortable touch target */
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.2s ease;
+}
+
+.lightbox__close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox__close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.lightbox__close svg {
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+/* --- Gallery: previous / next arrows and counter --------------------------- */
+.lightbox__nav,
+.lightbox__counter {
+  display: none; /* only shown for galleries with more than one image */
+}
+
+.lightbox[data-gallery] .lightbox__nav {
+  position: fixed;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.2s ease;
+}
+
+.lightbox__nav--prev { left: max(8px, env(safe-area-inset-left, 0px)); }
+.lightbox__nav--next { right: max(8px, env(safe-area-inset-right, 0px)); }
+
+.lightbox[data-gallery] .lightbox__nav:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox[data-gallery] .lightbox__nav:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.lightbox[data-gallery] .lightbox__nav:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.lightbox__nav svg {
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.lightbox[data-gallery] .lightbox__counter {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  left: 0;
+  right: 0;
+  display: block;
+  margin: 0;
+  text-align: center;
+  font: 14px/1.4 system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.85);
+  pointer-events: none;
+}
+
+/* Desktop: leave a gutter on each side so the arrows never cover the image.
+   On phones the arrows overlay the image edges (swiping also works). */
+@media (min-width: 768px) {
+  .lightbox[data-gallery] {
+    --lb-pad-x: 80px;
+  }
+}
+
+/* --- Tap the image to hide the controls; tap again to bring them back ------- */
+.lightbox[data-controls-hidden] .lightbox__close,
+.lightbox[data-controls-hidden] .lightbox__nav {
+  opacity: 0;
+  visibility: hidden; /* also removes them from clicks, taps and the Tab order */
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s; /* hide after the fade ends */
+}
+
+/* --- Animations ---------------------------------------------------------- */
+@keyframes lb-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes lb-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open],
+  .lightbox[data-state="loading"]::after {
+    animation: none;
+  }
+  .lightbox__image {
+    transition: none;
+  }
+}
