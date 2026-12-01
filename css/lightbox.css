@@ -250,3 +250,10 @@
     transition: none;
   }
 }
+
+@media (hover: none) {
+  .lightbox__close:focus-visible,
+  .lightbox[data-gallery] .lightbox__nav:focus-visible {
+    outline: none;
+  }
+}
