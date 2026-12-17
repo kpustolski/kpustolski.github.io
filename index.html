@@ -48,7 +48,43 @@
     <!-- Navigation -->
     <div class="container">
         <header class="pt-3 my-3 container-fluid border-bottom">
-            <nav class="navbar navbar-expand-lg">
+            <nav class="navbar sm:navbar-expand fg-2">
+                <div class="container-fluid">
+                    <a class="navbar-brand name-title" href="index.html">
+                        <span class="icon-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="bi bi-controller" viewBox="0 0 16 16">
+                            <use href="#game-controller"></use>
+                        </svg>
+                        Katie Pustolski
+                        </span>
+                    </a>
+                    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                    </button>
+                    <dialog class="drawer drawer-end" id="navbarNav" aria-labelledby="navbarNavLabel">
+                    <div class="drawer-header">
+                        <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                    </div>
+                    <div id="navbarToggle" class="drawer-body">
+                        <ul class="navbar-nav nav-underline md:ms-auto">
+                            <li class="nav-item px-2">
+                                <a class="nav-link active" aria-current="page" href="index.html">Projects</a>
+                            </li>
+                            <li class="nav-item px-2">
+                                <a class="nav-link" href="about.html">About</a>
+                            </li>
+                        </ul>
+                    </div>
+                    </dialog>
+                </div>
+            </nav>
+        </header>
+    </div>
+    <!-- <div class="container">
+        <header class="pt-3 my-3 container-fluid border-bottom">
+            
+             <nav class="navbar navbar-expand-lg">
                 <div class="container-fluid">
                     <a class="fs-4 d-flex text-decoration-none mb-3 mb-md-0 me-md-auto name-title" href="index.html">
                         <span class="icon-link">
@@ -115,9 +151,9 @@
                         </ul>
                     </div>
                 </div>
-            </nav>
-        </header>
-    </div>
+            </nav> -->
+        <!-- </header>
+    </div> -->
 
     <!-- Body -->
     <div class="container my-5">
