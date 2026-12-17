@@ -65,23 +65,103 @@
                         <span class="navbar-toggler-icon" aria-hidden="true"></span>
                     </button>
                     <dialog class="drawer drawer-end" id="navbarNav" aria-labelledby="navbarNavLabel">
-                    <div class="drawer-header">
-                        <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                    </div>
-                    <div id="navbarToggle" class="drawer-body">
-                        <ul class="navbar-nav nav-underline md:ms-auto">
-                            <li class="nav-item px-2">
-                                <a class="nav-link active" aria-current="page" href="index.html">Projects</a>
-                            </li>
-                            <li class="nav-item px-2">
-                                <a class="nav-link" href="about.html">About</a>
-                            </li>
-                        </ul>
-                    </div>
+                        <div class="drawer-header">
+                            <h5 class="drawer-title" id="navbarNavLabel">Menu</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                        </div>
+                        <div id="navbarToggle" class="drawer-body">
+                            <ul class="navbar-nav md:ms-auto">
+                                <li class="nav-item px-2">
+                                    <a class="nav-link active" aria-current="page" href="index.html">Projects</a>
+                                </li>
+                                <li class="nav-item px-2">
+                                    <a class="nav-link" href="about.html">About</a>
+                                </li>
+                                <li class="nav-item px-2">
+                                    <button class="btn btn-link nav-link align-items-center px-1 gap-1" id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-label="Toggle theme (light)">
+                                        <svg class="bi theme-icon-active" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                            <use href="#sun-fill"></use>
+                                        </svg>
+                                        <span class="visually-hidden">Toggle theme</span>
+                                        <svg class="bi" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                            <use href="#chevron-expand"></use>
+                                        </svg>
+                                    </button>
+                                    <div class="menu border-keyline" id="bd-theme-menu" aria-labelledby="bd-theme" style="--bs-menu-min-width: 8rem; position: absolute; left: 1360px; top: 53px; margin: 0px;">
+                                        <button type="button" class="menu-item active" data-bs-theme-value="light" aria-pressed="true">
+                                            <svg class="bi me-2" aria-hidden="true" height="16" width="16" fill="currentColor" >
+                                                <use href="#sun-fill"></use>
+                                            </svg>Light
+                                            <svg class="bi me-2 checkmark" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                                <use href="#checkmark"></use>
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="menu-item" data-bs-theme-value="dark" aria-pressed="false">
+                                            <svg class="bi me-2" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                                <use href="#moon-stars-fill"></use>
+                                            </svg>Dark
+                                            <svg class="bi me-2 checkmark" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                                <use href="#checkmark"></use>
+                                            </svg>
+                                        </button>
+                                        <button type="button" class="menu-item" data-bs-theme-value="auto" aria-pressed="false">
+                                            <svg class="bi me-2" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                                <use href="#circle-half"></use>
+                                            </svg>Auto
+                                            <svg class="bi me-2 checkmark" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                                <use href="#checkmark"></use>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
                     </dialog>
                 </div>
             </nav>
+            <!-- <nav class="navbar sm:navbar-expand fg-2">
+                <div>
+                    <ul class="navbar-nav nav-underline">
+                        <li class="nav-item">
+                            <button class="btn btn-link nav-link px-1 gap-1" id="bd-theme" type="button" aria-expanded="false" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-label="Toggle theme (light)">
+                                <svg class="bi me-2 opacity-50 theme-icon-active" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                    <use href="#sun-fill"></use>
+                                </svg>
+                                <span class="visually-hidden">Toggle theme</span>
+                                <svg class="bi me-2 opacity-50" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                    <use href="#chevron-expand"></use>
+                                </svg>
+                            </button>
+                            <div class="menu border-keyline" id="bd-theme-menu" aria-labelledby="bd-theme" style="--bs-menu-min-width: 8rem; position: absolute; left: 1360px; top: 53px; margin: 0px;">
+                                <button type="button" class="menu-item active" data-bs-theme-value="light" aria-pressed="true">
+                                    <svg class="bi me-2 opacity-50" aria-hidden="true" height="16" width="16" fill="currentColor" >
+                                        <use href="#sun-fill"></use>
+                                    </svg>Light
+                                    <svg class="bi me-2 opacity-50" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                        <use href="#checkmark"></use>
+                                    </svg>
+                                </button>
+                                <button type="button" class="menu-item" data-bs-theme-value="dark" aria-pressed="false">
+                                    <svg class="bi me-2 opacity-50" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                        <use href="#moon-stars-fill"></use>
+                                    </svg>Dark
+                                    <svg class="bi me-2 opacity-50" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                        <use href="#checkmark"></use>
+                                    </svg>
+                                </button>
+                                <button type="button" class="menu-item" data-bs-theme-value="auto" aria-pressed="false">
+                                    <svg class="bi me-2 opacity-50" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                        <use href="#circle-half"></use>
+                                    </svg>Auto
+                                    <svg class="bi me-2 opacity-50" aria-hidden="true" height="16" width="16" fill="currentColor">
+                                        <use href="#checkmark"></use>
+                                    </svg>
+                                </button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </nav> -->
         </header>
     </div>
     <!-- <div class="container">
