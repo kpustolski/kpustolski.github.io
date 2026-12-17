@@ -1,83 +1,78 @@
 /*!
  * Color mode toggler for Bootstrap's docs (https://getbootstrap.com/)
- * Copyright 2011-2025 The Bootstrap Authors
+ * Copyright 2011-2026 The Bootstrap Authors
  * Licensed under the Creative Commons Attribution 3.0 Unported License.
  */
-
 (() => {
   'use strict'
-
   const getStoredTheme = () => localStorage.getItem('theme')
   const setStoredTheme = theme => localStorage.setItem('theme', theme)
-
   const getPreferredTheme = () => {
     const storedTheme = getStoredTheme()
     if (storedTheme) {
       return storedTheme
     }
-
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    return 'auto'
   }
-
-  const setTheme = theme => {
+  const resolveTheme = theme => {
     if (theme === 'auto') {
-      document.documentElement.setAttribute('data-bs-theme', (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'))
-    } else {
-      document.documentElement.setAttribute('data-bs-theme', theme)
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    }
+    return theme
+  }
+  const setTheme = theme => {
+    const resolved = resolveTheme(theme)
+    if (document.documentElement.getAttribute('data-bs-theme') !== resolved) {
+      document.documentElement.setAttribute('data-bs-theme', resolved)
     }
   }
-
   setTheme(getPreferredTheme())
-
   const showActiveTheme = (theme, focus = false) => {
     const themeSwitcher = document.querySelector('#bd-theme')
-
+    
     if (!themeSwitcher) {
       return
     }
-
-    const themeSwitcherText = document.querySelector('#bd-theme-text')
     const activeThemeIcon = document.querySelector('.theme-icon-active use')
     const btnToActive = document.querySelector(`[data-bs-theme-value="${theme}"]`)
     const svgOfActiveBtn = btnToActive.querySelector('svg use').getAttribute('href')
-    const svgCheckOfActiveBtn = btnToActive.querySelector('.check')
+    // @kpustolski: Grab the checkmark
+    const svgCheckOfActiveBtn = btnToActive.querySelector('.checkmark')
 
     document.querySelectorAll('[data-bs-theme-value]').forEach(element => {
       element.classList.remove('active')
       element.setAttribute('aria-pressed', 'false')
-      element.querySelector('.check').classList.add('d-none')
+      // @kpustolski: set the display to 'none' for all checkmarks
+      element.querySelector('.checkmark').classList.add('d-none')
     })
-
     btnToActive.classList.add('active')
     btnToActive.setAttribute('aria-pressed', 'true')
-    btnToActive.setAttribute('aria-hidden', 'false')
+    // @kpustolski: only show the checkmark of the active theme.
     svgCheckOfActiveBtn.classList.remove('d-none')
-    activeThemeIcon.setAttribute('href', svgOfActiveBtn)
-    const themeSwitcherLabel = `${themeSwitcherText.textContent} (${btnToActive.dataset.bsThemeValue})`
-    themeSwitcher.setAttribute('aria-label', themeSwitcherLabel)
 
+    activeThemeIcon.setAttribute('href', svgOfActiveBtn)
+    themeSwitcher.setAttribute('aria-label', `Toggle theme (${btnToActive.dataset.bsThemeValue})`)
     if (focus) {
       themeSwitcher.focus()
     }
   }
-
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
     const storedTheme = getStoredTheme()
     if (storedTheme !== 'light' && storedTheme !== 'dark') {
       setTheme(getPreferredTheme())
     }
   })
-
   window.addEventListener('DOMContentLoaded', () => {
     showActiveTheme(getPreferredTheme())
-
     document.querySelectorAll('[data-bs-theme-value]')
       .forEach(toggle => {
         toggle.addEventListener('click', () => {
           const theme = toggle.getAttribute('data-bs-theme-value')
           setStoredTheme(theme)
-          setTheme(theme)
-          showActiveTheme(theme, true)
+          requestAnimationFrame(() => {
+            setTheme(theme)
+            showActiveTheme(theme)
+          })
         })
       })
   })
