@@ -8,7 +8,7 @@
 }
 
 .name-title:hover {
-  opacity: 90%;
+  opacity: 80%;
 }
 
 #navbarToggle a {
@@ -17,15 +17,20 @@
   color:grey;
 }
 
+#navbarToggle a:hover {
+  opacity: 80%;
+}
+
 #navbarToggle .active {
   font-family: 'Oswald', sans-serif;
   text-transform: uppercase;
   color: #00A3BA;
+  font-weight: bold;
 }
 
 /* This is to override the default 'blue' background highlight
 for when a color mode is selected */
-.dropdown-item.active
+#bd-theme-menu .active
 {
   background-color: transparent;
 }
@@ -35,7 +40,7 @@ for when a color mode is selected */
     color:grey;
 }
 
-/* Headers */
+/* Typography */
 h1 {
   color: #00A3BA;
   font-family: 'Oswald', sans-serif;
@@ -69,6 +74,11 @@ h4 {
   font-weight: normal;
   font-size: 18px;
   line-height: 18px;
+}
+
+.lead {
+  font-weight: 200;
+  font-size: large;
 }
 
 /* Scrollspy */
@@ -113,15 +123,11 @@ h4 {
 
 .card:hover{
   transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 .card img{
   transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.card:hover img {
-  transform: scale(1.02);
 }
 
 /* Images */
