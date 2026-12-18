@@ -82,18 +82,18 @@ h4 {
 }
 
 /* Scrollspy */
-#navbar-tableofcontents .nav-link{
+#scrollspy-tableofcontents .scrollspy-link{
   font-family: 'Oswald', sans-serif;
   color:grey;
+  text-decoration: none;
   opacity: 0.88;
 }
 
-#navbar-tableofcontents .nav-link:hover{
+#scrollspy-tableofcontents .scrollspy-link:hover{
   opacity: 1;
 }
 
-#navbar-tableofcontents .active {
-  border-right: 3px solid #00A3BA ;
+#scrollspy-tableofcontents .active {
   color:#00A3BA;
   font-weight: bold;
 }
