@@ -136,10 +136,10 @@ h4 {
 }
 
 .img-box a img {
-    margin: 5px 0px 5px 0px;
-    transition: transform 0.3s, box-shadow 0.3s;
+  margin: 5px 0px 5px 0px;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .img-box a img:hover {
-    transform: scale(1.02);
+  transform: translateY(-2px);
 }
