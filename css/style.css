@@ -82,6 +82,19 @@ h4 {
 }
 
 /* Scrollspy */
+#scrollspy-tableofcontents ul{
+  list-style-type: none;
+  padding: 0px;
+}
+
+#scrollspy-tableofcontents ul li{
+  padding: 4px 0px 4px 0px;
+}
+
+#scrollspy-tableofcontents .scrollspy-sublist-1 {
+  padding-left: 16px;
+}
+
 #scrollspy-tableofcontents .scrollspy-link{
   font-family: 'Oswald', sans-serif;
   color:grey;
