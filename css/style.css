@@ -81,34 +81,37 @@ h4 {
   font-size: large;
 }
 
+.quote p{
+  margin-bottom:0;
+}
+
+.quote small{
+  color:grey;
+  padding: 0;
+}
+
 /* Scrollspy */
-#scrollspy-tableofcontents ul{
-  list-style-type: none;
-  padding: 0px;
-}
-
-#scrollspy-tableofcontents ul li{
-  padding: 4px 0px 4px 0px;
-}
-
-#scrollspy-tableofcontents .scrollspy-sublist-1 {
-  padding-left: 16px;
-}
-
-#scrollspy-tableofcontents .scrollspy-link{
+#scrollspy-tableofcontents .nav-link {
   font-family: 'Oswald', sans-serif;
   color:grey;
   text-decoration: none;
-  opacity: 0.88;
-}
-
-#scrollspy-tableofcontents .scrollspy-link:hover{
-  opacity: 1;
+  opacity: 0.75;
+  display: block;
+  padding: 4px 0px;
+  margin-right: 4px;
+  white-space: normal;
 }
 
 #scrollspy-tableofcontents .active {
+  background-color: transparent;
   color:#00A3BA;
   font-weight: bold;
+}
+
+#scrollspy-tableofcontents .nav-link:hover,
+.nav-link:focus {
+  background-color: transparent;
+  opacity: 1.0;
 }
 
 /* Quick Scroll Button */
