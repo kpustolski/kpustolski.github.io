@@ -8,7 +8,7 @@
 }
 
 .name-title:hover {
-  opacity: 90%;
+  opacity: 80%;
 }
 
 #navbarToggle a {
@@ -17,15 +17,20 @@
   color:grey;
 }
 
+#navbarToggle a:hover {
+  opacity: 80%;
+}
+
 #navbarToggle .active {
   font-family: 'Oswald', sans-serif;
   text-transform: uppercase;
   color: #00A3BA;
+  font-weight: bold;
 }
 
 /* This is to override the default 'blue' background highlight
 for when a color mode is selected */
-.dropdown-item.active
+#bd-theme-menu .active
 {
   background-color: transparent;
 }
@@ -35,7 +40,7 @@ for when a color mode is selected */
     color:grey;
 }
 
-/* Headers */
+/* Typography */
 h1 {
   color: #00A3BA;
   font-family: 'Oswald', sans-serif;
@@ -71,21 +76,42 @@ h4 {
   line-height: 18px;
 }
 
+.lead {
+  font-weight: 200;
+  font-size: large;
+}
+
+.quote p{
+  margin-bottom:0;
+}
+
+.quote small{
+  color:grey;
+  padding: 0;
+}
+
 /* Scrollspy */
-#navbar-tableofcontents .nav-link{
+#scrollspy-tableofcontents .nav-link {
   font-family: 'Oswald', sans-serif;
   color:grey;
-  opacity: 0.88;
+  text-decoration: none;
+  opacity: 0.75;
+  display: block;
+  padding: 4px 0px;
+  margin-right: 4px;
+  white-space: normal;
 }
 
-#navbar-tableofcontents .nav-link:hover{
-  opacity: 1;
-}
-
-#navbar-tableofcontents .active {
-  border-right: 3px solid #00A3BA ;
+#scrollspy-tableofcontents .active {
+  background-color: transparent;
   color:#00A3BA;
   font-weight: bold;
+}
+
+#scrollspy-tableofcontents .nav-link:hover,
+.nav-link:focus {
+  background-color: transparent;
+  opacity: 1.0;
 }
 
 /* Quick Scroll Button */
@@ -113,15 +139,11 @@ h4 {
 
 .card:hover{
   transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 .card img{
   transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.card:hover img {
-  transform: scale(1.02);
 }
 
 /* Images */
@@ -130,10 +152,10 @@ h4 {
 }
 
 .img-box a img {
-    margin: 5px 0px 5px 0px;
-    transition: transform 0.3s, box-shadow 0.3s;
+  margin: 5px 0px 5px 0px;
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .img-box a img:hover {
-    transform: scale(1.02);
+  transform: translateY(-2px);
 }
