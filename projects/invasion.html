@@ -52,6 +52,19 @@
             <symbol id="chevron-expand" viewBox="0 0 16 16">
                 <path fill-rule="evenodd" d="M3.646 9.146a.5.5 0 0 1 .708 0L8 12.793l3.646-3.647a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 0-.708zm0-2.292a.5.5 0 0 0 .708 0L8 3.207l3.646 3.647a.5.5 0 0 0 .708-.708l-4-4a.5.5 0 0 0-.708 0l-4 4a.5.5 0 0 0 0 .708z"></path>
             </symbol>
+            <symbol id="calendar-icon" viewBox="0 0 16 16">
+                <path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M2 2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1z"/>
+                <path d="M2.5 4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5z"/>
+            </symbol>
+            <symbol id="person-icon" viewBox="0 0 16 16">
+                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>           
+            </symbol>
+            <symbol id="code-icon" viewBox="0 0 16 16">
+                <path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0"/>
+            </symbol>
+            <symbol id="monitor-display" viewBox="0 0 16 16">
+                <path d="M0 4s0-2 2-2h12s2 0 2 2v6s0 2-2 2h-4q0 1 .25 1.5H11a.5.5 0 0 1 0 1H5a.5.5 0 0 1 0-1h.75Q6 13 6 12H2s-2 0-2-2zm1.398-.855a.76.76 0 0 0-.254.302A1.5 1.5 0 0 0 1 4.01V10c0 .325.078.502.145.602q.105.156.302.254a1.5 1.5 0 0 0 .538.143L2.01 11H14c.325 0 .502-.078.602-.145a.76.76 0 0 0 .254-.302 1.5 1.5 0 0 0 .143-.538L15 9.99V4c0-.325-.078-.502-.145-.602a.76.76 0 0 0-.302-.254A1.5 1.5 0 0 0 13.99 3H2c-.325 0-.502.078-.602.145"/>
+            </symbol>
         </svg>
 
         <!-- Navigation -->
@@ -170,10 +183,71 @@
                     </div>
 
                     <div class="col lg:col-10" data-bs-spy="scroll" data-bs-smooth-scroll="true">
-                        <div id="overview" class="container mb-3 pb-3">
-                            <div class="row mb-3">
+                        <div id="overview" class="container">
+                            <div class="row mb-6">
                                 <div class="col">
                                     <h1 class="flex-grow-1">Invasion</h1>
+
+                                    <!-- Chips -->
+                                    <div class="pt-3 rounded-5">
+                                        <span class="chip">
+                                            <span class="chip-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                    <use href="#calendar-icon"></use>
+                                                </svg>
+                                            </span>
+                                            Spring 2014
+                                        </span>
+                                        <span class="chip">
+                                            <span class="chip-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                    <use href="#person-icon"></use>
+                                                </svg>
+                                            </span>
+                                            Designer
+                                        </span>
+                                        <span class="chip">
+                                            <span class="chip-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                    <use href="#person-icon"></use>
+                                                </svg>
+                                            </span>
+                                            Software Engineer
+                                        </span>
+                                        <span class="chip">
+                                            <span class="chip-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                    <use href="#code-icon"></use>
+                                                </svg>
+                                            </span>
+                                            HTML
+                                        </span>
+                                        <span class="chip">
+                                            <span class="chip-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                    <use href="#code-icon"></use>
+                                                </svg>
+                                            </span>
+                                            CSS
+                                        </span>
+                                        <span class="chip">
+                                            <span class="chip-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                    <use href="#code-icon"></use>
+                                                </svg>
+                                            </span>
+                                            JavaScript
+                                        </span>
+                                        <span class="chip">
+                                            <span class="chip-icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                    <use href="#monitor-display"></use>
+                                                </svg>
+                                            </span>
+                                            PC
+                                        </span>
+                                    </div>
+
                                 </div>
                             </div>
                             <div class="row py-3">
