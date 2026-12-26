@@ -40,6 +40,11 @@ for when a color mode is selected */
     color:grey;
 }
 
+/* Chips */
+.chip {
+  margin: 0.2em 0em 0.2em 0em;
+}
+
 /* Typography */
 h1 {
   color: #00A3BA;
